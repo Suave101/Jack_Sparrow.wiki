@@ -33,3 +33,4 @@ With this code, you can determine if your robot has too many CAN devices. The wa
 <h2>Some Links for Good Measure</h2>
 https://www.eecs.umich.edu/courses/eecs461/doc/CAN_notes.pdf
 https://www.ni.com/en-us/innovations/white-papers/06/controller-area-network--can--overview.html#section--206487379
+<meta name="google-site-verification" content="PeFAhT0RzmRtJGNA50KMH4u06mtAOdRNGb2lhYOtInc" />
