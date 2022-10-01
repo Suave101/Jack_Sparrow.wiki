@@ -1,7 +1,7 @@
 # Exordium
 To first understand the question of how many CAN busses could fit on an FRC robot, we need to know why we are asking this question. This information could be helpful if you were creating a dynamic code interface that locates each CAN device on an FRC Robot and attempts to map each motor to a controller input autonomously.
-# Understanding the Digital Limitations
-According to the [notes on CAN systems by the University of Michigan](https://www.eecs.umich.edu/courses/eecs461/doc/CAN_notes.pdf), "In general, bus utilization should not exceed 30% of the bus capacity". This means that you could have 100% of the devices the system could handle but, it would slow down the system therein limiting the response time that could possibly cause you to lose control of your robot. This would be a constraint due to the FRC Manual stating in [rule 7.1 G101 Part A](https://firstfrc.blob.core.windows.net/frc2022/Manual/Sections/2022FRCGameManual-07.pdf) "uncontrolled motion that cannot be stopped by the DRIVE TEAM", is a violation with the consequence of disqualification for a match if you lose control before a match or your robot could be disabled during a match by the FMS if you lose control during the match. Therefore, there is no static number to find the maximum amount of CAN devices you could use on your robot. This is probably not the answer you're looking for so there is a solution.
+# Understanding the Physical and Digital Limitations
+According to the [notes on CAN systems by the University of Michigan](https://www.eecs.umich.edu/courses/eecs461/doc/CAN_notes.pdf), "In general, bus utilization should not exceed 30% of the bus capacity". This means that you could have 100% of the devices the system could handle but, it would slow down the system therein limiting the response time that could possibly cause you to lose control of your robot. This would be a constraint due to the FRC Manual stating in [rule 7.1 G101 Part A](https://firstfrc.blob.core.windows.net/frc2022/Manual/Sections/2022FRCGameManual-07.pdf) "uncontrolled motion that cannot be stopped by the DRIVE TEAM", is a violation with the consequence of disqualification for a match if you lose control before a match or your robot could be disabled during a match by the FMS if you lose control during the match. Therefore, there is no good static number to find the maximum amount [data packet with a static frame size](https://docs.wpilib.org/en/stable/docs/software/can-devices/can-addressing.html#device-number). According to the [FRC CAN System's Specifications](https://docs.wpilib.org/en/stable/docs/software/can-devices/can-addressing.html#frc-can-device-specifications), the [device number is a 6-bit value](https://docs.wpilib.org/en/stable/docs/software/can-devices/can-addressing.html#device-number), limiting the device ID's to 64 but, the ID 0 is reserved therefor we get a final answer of 63 possible CAN Addresses. This may be the maximum you could possibly use but, please take into account the implications of your actions when not taking into account the recommended 30% bus capacity.
 # Finding the Maximum for Your Robot
 You must access the CAN Status object within the WPILIB library. Here are the links for some languages:
 * [Python](https://robotpy.readthedocs.io/projects/wpilib/en/stable/wpilib/CANStatus.html)
@@ -16,9 +16,7 @@ WPILIB Documentation found <a href="https://robotpy.readthedocs.io/projects/wpil
 <pre>
 class MyRobot(<a href="https://robotpy.readthedocs.io/projects/wpilib/en/stable/wpilib/TimedRobot.html">wpilib.TimedRobot</a>):
     def robotInit(self):
-        AOCD = 10  # Amount of CAN Devices
         PORBU = <a href="https://robotpy.readthedocs.io/projects/wpilib/en/stable/wpilib/CANStatus.html#wpilib.CANStatus.percentBusUtilization">wpilib.CANStatus.percentBusUtilization</a> / 30  # Percent of Recommended Bus Utilization
-        TMCD = None
 </pre>
 </details>
 <br>
